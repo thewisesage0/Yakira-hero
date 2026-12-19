@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Discover the contemporary romance of Yakira Springs — slow burns, second chances, and hearts worth coming back to.">
+  <meta property="og:title" content="Yakira Springs — Love stories that feel like home">
+  <meta property="og:description" content="Contemporary romance for the beautifully unfinished parts of being human.">
+  <meta property="og:type" content="website">
+  <title>Yakira Springs — Love stories that feel like home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* Yakira Springs — single-file hero. All design tokens live here. */
+    :root {
+      color-scheme: light;
+      --white: #FFFFFF;
+      --paper: #F5F8FF;
+      --blue: #0A5CFF;
+      --navy: #0B1F4D;
+      --tint-1: #E6EFFF;
+      --tint-2: #CFE0FF;
+      --tint-3: #9EC1FF;
+      --body: #4A5B7A;
+      --muted: #6F82A4;
+      --line: rgba(10, 92, 255, .12);
+      --line-strong: rgba(10, 92, 255, .2);
+      --glass: rgba(255, 255, 255, .72);
+      --glass-strong: rgba(255, 255, 255, .88);
+      --shadow: 0 28px 80px rgba(24, 70, 151, .13);
+      --shadow-soft: 0 12px 34px rgba(24, 70, 151, .09);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-xl: 36px;
+      --pill: 999px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 40px;
+      --space-6: 48px;
+      --space-7: 64px;
+      --space-8: 80px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --page-width: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 77% 47%, rgba(207, 224, 255, .25), transparent 36%),
+        linear-gradient(115deg, var(--white) 0%, var(--white) 48%, var(--paper) 100%);
+      color: var(--navy);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .027;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    .page-shell {
+      position: relative;
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      isolation: isolate;
+    }
+    .site-header {
+      position: fixed;
+      z-index: 30;
+      top: 20px;
+      left: 50%;
+      width: min(calc(100% - 48px), var(--page-width));
+      transform: translateX(-50%);
+      transition: background .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease), top .35s var(--ease);
+    }
+    .nav-shell {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      min-height: 66px;
+      padding: 8px 10px 8px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, .68);
+      box-shadow: 0 8px 28px rgba(20, 64, 140, .045);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      transition: background .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+    }
+    .site-header.is-scrolled .nav-shell {
+      background: rgba(255, 255, 255, .91);
+      border-color: var(--line-strong);
+      box-shadow: 0 12px 38px rgba(20, 64, 140, .11);
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      white-space: nowrap;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.045em;
+    }
+    .wordmark-mark {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border: 1px solid rgba(10, 92, 255, .2);
+      border-radius: 50%;
+      color: var(--blue);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 19px;
+      font-style: italic;
+      line-height: 1;
+    }
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 2.7vw, 38px);
+    }
+    .desktop-nav a {
+      position: relative;
+      padding: 10px 0;
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: right;
+      background: var(--blue);
+      transition: transform .3s var(--ease);
+    }
+    .desktop-nav a:hover { color: var(--blue); }
+    .desktop-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+    .newsletter-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      border: 1px solid rgba(10, 92, 255, .16);
+      border-radius: var(--pill);
+      background: var(--blue);
+      box-shadow: 0 5px 16px rgba(10, 92, 255, .18);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s ease;
+      cursor: pointer;
+    }
+    .newsletter-link:hover { transform: translateY(-2px); box-shadow: 0 9px 24px rgba(10, 92, 255, .27); filter: brightness(1.06); }
+    .newsletter-link:active { transform: scale(.98); }
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--glass);
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .menu-toggle svg { width: 19px; height: 19px; }
+
+    main { display: flex; flex: 1; align-items: center; }
+    .hero {
+      position: relative;
+      display: grid;
+      width: min(100%, var(--page-width));
+      min-height: 100svh;
+      grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
+      align-items: center;
+      gap: clamp(30px, 5vw, 74px);
+      margin: 0 auto;
+      padding: 126px 48px 72px;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+      max-width: 650px;
+      padding: 8px 0 12px;
+      animation: rise-in .9s var(--ease) both;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 26px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--blue);
+      opacity: .72;
+    }
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(52px, 6.25vw, 92px);
+      font-weight: 600;
+      letter-spacing: -.067em;
+      line-height: .99;
+    }
+    h1 .serif {
+      color: var(--blue);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.1em;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -.055em;
+      white-space: nowrap;
+    }
+    .hero-description {
+      max-width: 500px;
+      margin: 28px 0 0;
+      color: var(--body);
+      font-size: clamp(16px, 1.3vw, 18px);
+      font-weight: 400;
+      line-height: 1.8;
+      letter-spacing: -.018em;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 23px;
+      border: 1px solid transparent;
+      border-radius: var(--pill);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s ease, border-color .25s ease;
+      cursor: pointer;
+    }
+    .button svg { width: 17px; height: 17px; transition: transform .25s var(--ease); }
+    .button:hover { transform: translateY(-2px); }
+    .button:hover svg { transform: translateX(3px); }
+    .button:active { transform: scale(.98); }
+    .button-primary {
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 12px 28px rgba(10, 92, 255, .22), 0 3px 8px rgba(10, 92, 255, .12);
+    }
+    .button-primary:hover { box-shadow: 0 16px 36px rgba(10, 92, 255, .3), 0 4px 10px rgba(10, 92, 255, .16); }
+    .button-secondary {
+      border-color: rgba(10, 92, 255, .22);
+      background: rgba(255, 255, 255, .66);
+      color: var(--blue);
+      box-shadow: 0 5px 18px rgba(19, 73, 159, .045);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .button-secondary:hover { border-color: rgba(10, 92, 255, .42); background: var(--white); box-shadow: var(--shadow-soft); }
+
+    .reader-proof {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--blue);
+    }
+    .rating svg { width: 13px; height: 13px; fill: currentColor; }
+    .rating-copy {
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .rating-copy strong { color: var(--navy); font-weight: 700; }
+    .proof-divider { width: 1px; height: 24px; background: var(--line-strong); margin: 0 2px; }
+    .avatar-stack { display: flex; align-items: center; padding-left: 3px; }
+    .avatar {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      margin-left: -5px;
+      place-items: center;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #E6EFFF, #9EC1FF);
+      color: #17468D;
+      font-size: 9px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(11, 31, 77, .1);
+    }
+    .avatar:nth-child(2) { background: linear-gradient(145deg, #CFE0FF, #8DB4F8); }
+    .avatar:nth-child(3) { background: linear-gradient(145deg, #F5F8FF, #BBD2FF); }
+
+    /* The cover is drawn in HTML/SVG so the hero still works without image services. */
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 610px;
+      place-items: center;
+      perspective: 1400px;
+      isolation: isolate;
+      animation: rise-in .9s .16s var(--ease) both;
+    }
+    .art-glow {
+      position: absolute;
+      z-index: -3;
+      top: 50%;
+      left: 50%;
+      width: min(590px, 118%);
+      aspect-ratio: 1;
+      transform: translate(-50%, -51%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(158, 193, 255, .42) 0%, rgba(207, 224, 255, .25) 35%, rgba(230, 239, 255, .08) 58%, transparent 72%);
+      filter: blur(7px);
+      pointer-events: none;
+    }
+    .glass-panel {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(255, 255, 255, .84);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,255,255,.65), rgba(230,239,255,.23));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 20px 60px rgba(28, 75, 157, .08);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      will-change: transform;
+    }
+    .panel-one { width: 67%; height: 72%; top: 13%; left: 17%; transform: rotate(9deg) translateZ(-90px); }
+    .panel-two { width: 76%; height: 60%; top: 22%; left: 10%; transform: rotate(-8deg) translateZ(-150px); opacity: .7; }
+    .panel-three { width: 51%; height: 82%; top: 8%; right: 7%; transform: rotate(14deg) translateZ(-210px); opacity: .48; }
+
+    .reading-card {
+      position: absolute;
+      z-index: 0;
+      right: -2%;
+      bottom: 5%;
+      width: 37%;
+      height: 42%;
+      overflow: hidden;
+      border: 5px solid rgba(255,255,255,.84);
+      border-radius: 27px;
+      background: linear-gradient(145deg, #E6EFFF, #CFE0FF);
+      box-shadow: 0 22px 55px rgba(14, 53, 116, .16);
+      transform: rotate(5deg) translateZ(-70px);
+    }
+    .reading-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      filter: grayscale(.72) saturate(.62) hue-rotate(174deg) contrast(.96);
+    }
+    .reading-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #E6EFFF, #9EC1FF);
+      color: #17468D;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .reading-fallback[hidden] { display: none; }
+    .reading-caption {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      padding: 9px 11px;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 13px;
+      background: rgba(255,255,255,.72);
+      color: #17396F;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .book-stage {
+      position: relative;
+      z-index: 2;
+      width: min(62%, 340px);
+      min-width: 260px;
+      aspect-ratio: .68;
+      transform-style: preserve-3d;
+      animation: book-float 6s ease-in-out infinite;
+      will-change: transform, filter;
+    }
+    .book-shadow {
+      position: absolute;
+      z-index: -1;
+      right: -10%;
+      bottom: -7%;
+      left: -10%;
+      height: 17%;
+      border-radius: 50%;
+      background: rgba(18, 54, 117, .2);
+      filter: blur(25px);
+      transform: rotate(-5deg);
+      animation: shadow-breathe 6s ease-in-out infinite;
+    }
+    .book {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 12px 12px 4px;
+      transform: rotateY(-13deg) rotateX(2deg);
+      transform-style: preserve-3d;
+      filter: drop-shadow(12px 20px 20px rgba(16, 48, 105, .16));
+    }
+    .book-pages {
+      position: absolute;
+      top: 7px;
+      right: -14px;
+      bottom: 7px;
+      width: 18px;
+      border: 1px solid #C6D8F7;
+      border-left: 0;
+      border-radius: 0 5px 6px 0;
+      background: repeating-linear-gradient(90deg, #FFFFFF 0 2px, #E6EEFC 2px 3px, #FFFFFF 3px 5px);
+      transform: translateZ(-1px);
+      box-shadow: inset -5px 0 7px rgba(13, 49, 111, .1);
+    }
+    .book-spine {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      border-radius: 4px 0 0 4px;
+      background: linear-gradient(90deg, #0B1F4D, #17468D 72%, #0A5CFF);
+      box-shadow: inset -1px 0 rgba(255,255,255,.34), inset 5px 0 12px rgba(0,0,0,.12);
+      transform: translateZ(2px);
+    }
+    .book-spine span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      color: rgba(255,255,255,.9);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 12px;
+      letter-spacing: .13em;
+      white-space: nowrap;
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+    .book-cover {
+      position: absolute;
+      inset: 0 0 0 19px;
+      overflow: hidden;
+      border-radius: 0 8px 8px 0;
+      background: #E6EFFF;
+      box-shadow: inset 1px 0 rgba(255,255,255,.5);
+      transform: translateZ(3px);
+    }
+    .cover-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .cover-copy {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 13% 8% 9%;
+      color: #0B1F4D;
+      text-align: center;
+    }
+    .cover-kicker {
+      color: #2457A3;
+      font-size: clamp(6px, .6vw, 8px);
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .cover-title {
+      margin-top: 37%;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(29px, 3.5vw, 46px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .86;
+      text-shadow: 0 1px 12px rgba(255,255,255,.64);
+    }
+    .cover-subtitle {
+      max-width: 130px;
+      margin-top: 13px;
+      color: #244B85;
+      font-size: clamp(6px, .62vw, 8px);
+      font-weight: 600;
+      letter-spacing: .04em;
+      line-height: 1.5;
+    }
+    .cover-author {
+      margin-top: auto;
+      color: #0B1F4D;
+      font-size: clamp(7px, .72vw, 9px);
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .cover-stamp {
+      position: absolute;
+      right: 10%;
+      bottom: 23%;
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 1px solid rgba(10,92,255,.48);
+      border-radius: 50%;
+      color: #0A5CFF;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 21px;
+      font-style: italic;
+      transform: rotate(-12deg);
+    }
+    .book-label {
+      position: absolute;
+      right: -12px;
+      bottom: -34px;
+      left: 18px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .info-chip {
+      position: absolute;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 0 14px 0 11px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: var(--pill);
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 10px 28px rgba(24, 70, 151, .1), inset 0 1px rgba(255,255,255,.95);
+      color: #24436F;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      animation: chip-float 5.5s ease-in-out infinite;
+    }
+    .info-chip::after {
+      content: "";
+      position: absolute;
+      top: -80%;
+      bottom: -80%;
+      left: -45%;
+      width: 24%;
+      transform: rotate(20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent);
+      animation: light-sweep 8s 1s ease-in-out infinite;
+    }
+    .chip-icon {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 23px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--tint-1);
+      color: var(--blue);
+    }
+    .chip-icon svg { width: 12px; height: 12px; }
+    .chip-one { top: 13%; left: 0; animation-delay: -.8s; }
+    .chip-two { top: 33%; right: -1%; animation-delay: -2.2s; }
+    .chip-three { bottom: 13%; left: 2%; animation-delay: -3.7s; }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: .8;
+    }
+    .scroll-line {
+      position: relative;
+      width: 48px;
+      height: 1px;
+      overflow: visible;
+      background: rgba(10, 92, 255, .28);
+    }
+    .scroll-line::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: scroll-dot 2.1s ease-in-out infinite;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      left: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--glass-strong);
+      box-shadow: var(--shadow-soft);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+    }
+    .mobile-menu.is-open { display: grid; }
+    .mobile-menu a {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 14px;
+      color: var(--body);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .mobile-menu a:hover { background: var(--tint-1); color: var(--blue); }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes book-float {
+      0%, 100% { transform: translateY(0) rotateZ(-.5deg); }
+      50% { transform: translateY(-10px) rotateZ(.5deg); }
+    }
+    @keyframes shadow-breathe {
+      0%, 100% { opacity: .72; transform: scaleX(1) rotate(-5deg); }
+      50% { opacity: .42; transform: scaleX(.88) rotate(-5deg); }
+    }
+    @keyframes chip-float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+    @keyframes light-sweep {
+      0%, 68%, 100% { left: -45%; }
+      85% { left: 125%; }
+    }
+    @keyframes scroll-dot {
+      0% { left: 0; opacity: .45; }
+      50% { left: calc(100% - 5px); opacity: 1; }
+      100% { left: 0; opacity: .45; }
+    }
+
+    @media (min-width: 1500px) {
+      .hero { padding-right: 60px; padding-left: 60px; }
+    }
+    @media (max-width: 1100px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(350px, .9fr); gap: 20px; padding-right: 34px; padding-left: 34px; }
+      h1 { font-size: clamp(50px, 6.5vw, 76px); }
+      .hero-art { min-height: 550px; }
+      .book-stage { width: 65%; min-width: 240px; }
+      .chip-one { left: -2%; }
+      .chip-three { left: -2%; }
+    }
+    @media (max-width: 767px) {
+      body { background: linear-gradient(180deg, var(--white) 0%, var(--paper) 100%); }
+      .site-header { top: 12px; width: calc(100% - 28px); }
+      .nav-shell {
+        display: flex;
+        min-height: 58px;
+        justify-content: space-between;
+        padding: 6px 7px 6px 16px;
+      }
+      .wordmark { font-size: 14px; }
+      .wordmark-mark { width: 28px; height: 28px; }
+      .desktop-nav, .nav-actions .newsletter-link { display: none; }
+      .menu-toggle { display: grid; }
+      .hero {
+        display: flex;
+        min-height: 100svh;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 88px 22px 72px;
+      }
+      .hero-art {
+        order: 0;
+        width: 100%;
+        min-height: 410px;
+        margin: 0 auto 2px;
+      }
+      .hero-copy {
+        order: 1;
+        max-width: 540px;
+        padding: 14px 0 0;
+        animation-delay: .12s;
+      }
+      .art-glow { width: 112%; }
+      .book-stage { width: min(48%, 244px); min-width: 190px; }
+      .book-label { bottom: -29px; font-size: 8px; }
+      .panel-one { width: 65%; height: 75%; top: 10%; left: 15%; }
+      .panel-two { width: 75%; height: 58%; top: 21%; left: 9%; }
+      .panel-three { width: 48%; height: 77%; top: 9%; right: 8%; }
+      .reading-card { right: 1%; bottom: 1%; width: 34%; height: 41%; border-width: 4px; border-radius: 21px; }
+      .chip-one { top: 13%; left: 0; }
+      .chip-two { top: 36%; right: -2%; }
+      .chip-three { display: none; }
+      .info-chip { min-height: 38px; padding-right: 11px; font-size: 9px; }
+      .chip-icon { width: 21px; height: 21px; flex-basis: 21px; }
+      .eyebrow { margin-bottom: 18px; font-size: 10px; }
+      h1 { max-width: 550px; font-size: clamp(42px, 11vw, 58px); line-height: 1.01; }
+      .hero-description { max-width: 480px; margin-top: 19px; font-size: 16px; line-height: 1.72; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 25px; }
+      .button { width: 100%; min-height: 54px; }
+      .reader-proof { gap: 10px; margin-top: 24px; }
+      .rating-copy { font-size: 11px; }
+      .proof-divider { height: 20px; }
+      .scroll-cue { bottom: 18px; font-size: 8px; }
+    }
+    @media (max-width: 390px) {
+      .hero { padding-right: 18px; padding-left: 18px; }
+      .hero-art { min-height: 365px; }
+      .book-stage { width: 48%; min-width: 174px; }
+      .chip-one { left: -5px; }
+      .chip-two { right: -6px; }
+      .info-chip { font-size: 8px; }
+      .reader-proof { gap: 8px; }
+      .rating svg { width: 11px; height: 11px; }
+      .rating-copy { font-size: 10px; }
+    }
+
+    /* Dark theme follows the user's operating-system preference. */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --white: #050B1A;
+        --paper: #081329;
+        --navy: #F1F6FF;
+        --body: #B7C7E3;
+        --muted: #8299BF;
+        --line: rgba(130, 171, 239, .18);
+        --line-strong: rgba(130, 171, 239, .3);
+        --glass: rgba(8, 20, 43, .76);
+        --glass-strong: rgba(8, 20, 43, .94);
+        --shadow: 0 28px 80px rgba(0, 0, 0, .35);
+        --shadow-soft: 0 12px 34px rgba(0, 0, 0, .24);
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 76% 48%, rgba(10, 92, 255, .16), transparent 37%),
+          linear-gradient(115deg, #050B1A 0%, #050B1A 48%, #081329 100%);
+      }
+      .nav-shell { background: rgba(5, 11, 26, .72); box-shadow: 0 8px 28px rgba(0,0,0,.16); }
+      .site-header.is-scrolled .nav-shell { background: rgba(5, 11, 26, .94); }
+      .wordmark { color: var(--navy); }
+      .desktop-nav a { color: var(--body); }
+      .button-secondary { background: rgba(8, 20, 43, .7); color: #8EB7FF; }
+      .button-secondary:hover { background: rgba(10, 29, 61, .95); }
+      .avatar { border-color: #050B1A; }
+      .glass-panel { border-color: rgba(125, 169, 239, .18); background: linear-gradient(145deg, rgba(18, 38, 72, .56), rgba(12, 29, 59, .22)); }
+      .reading-card { border-color: rgba(160, 193, 255, .35); }
+      .info-chip { border-color: rgba(136, 176, 239, .2); background: rgba(9, 24, 50, .78); color: #D6E4FF; }
+      .chip-icon { background: rgba(10, 92, 255, .19); }
+      .reading-caption { border-color: rgba(160, 193, 255, .2); background: rgba(5, 11, 26, .72); color: #D6E4FF; }
+      .book-label { color: #9AB0D3; }
+      .mobile-menu { background: rgba(5, 11, 26, .96); }
+      .mobile-menu a { color: var(--body); }
+      .scroll-cue { color: #9AB0D3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .hero-copy, .hero-art { animation-name: fade-only; }
+    }
+    @keyframes fade-only { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" id="site-header">
+      <div class="nav-shell">
+        <a class="wordmark" href="#top" aria-label="Yakira Springs home">
+          <span class="wordmark-mark" aria-hidden="true">Y</span>
+          <span>Yakira Springs</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#books">Books</a>
+          <a href="#about">About</a>
+          <a href="#journal">Journal</a>
+          <a href="#events">Events</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="newsletter-link" href="mailto:?subject=Yakira%20Springs%20Newsletter">Join the Newsletter <span aria-hidden="true">↗</span></a>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 8h16M4 16h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+        <a href="#books">Books</a>
+        <a href="#about">About</a>
+        <a href="#journal">Journal</a>
+        <a href="#events">Events</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">New release <span aria-hidden="true">·</span> 2026</p>
+          <h1 id="hero-title">Love stories<br>that feel like<br><span class="serif">home.</span></h1>
+          <p class="hero-description">Bestselling contemporary romance by Yakira Springs. Slow burns, second chances, and hearts worth coming back to.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#featured-book">
+              Read the Latest Book
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h12M10 4.5l5.5 5.5-5.5 5.5"/></svg>
+            </a>
+            <a class="button button-secondary" href="#books">Explore All Books</a>
+          </div>
+
+          <div class="reader-proof" aria-label="Reader rating: 4.8 out of 5 from more than 12,000 readers">
+            <div class="rating" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m12 2.8 2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.28l-5.68 2.99 1.09-6.32-4.6-4.48 6.35-.92L12 2.8Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m12 2.8 2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.28l-5.68 2.99 1.09-6.32-4.6-4.48 6.35-.92L12 2.8Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m12 2.8 2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.28l-5.68 2.99 1.09-6.32-4.6-4.48 6.35-.92L12 2.8Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m12 2.8 2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.28l-5.68 2.99 1.09-6.32-4.6-4.48 6.35-.92L12 2.8Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m12 2.8 2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.28l-5.68 2.99 1.09-6.32-4.6-4.48 6.35-.92L12 2.8Z"/></svg>
+            </div>
+            <span class="rating-copy"><strong>4.8</strong> from 12,000+ readers</span>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar">M</span><span class="avatar">A</span><span class="avatar">J</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Featured Yakira Springs romance book artwork">
+          <div class="art-glow" aria-hidden="true"></div>
+          <div class="glass-panel panel-one" data-depth="0.45" aria-hidden="true"></div>
+          <div class="glass-panel panel-two" data-depth="0.75" aria-hidden="true"></div>
+          <div class="glass-panel panel-three" data-depth="0.3" aria-hidden="true"></div>
+
+          <div class="reading-card" data-depth="0.35">
+            <img
+              src="https://images.unsplash.com/photo-1765600326878-6ba99ccc590b?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=NHwxMjA3fDA%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=1200"
+              alt="A woman reading beside a bright window in a quiet, sunlit room"
+              loading="eager"
+              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+            >
+            <div class="reading-fallback" hidden>Reading moment<br>Replace with Yakira-approved photography</div>
+            <div class="reading-caption">A quiet moment. A whole new world.</div>
+          </div>
+
+          <div class="book-stage" id="featured-book" data-depth="1">
+            <div class="book-shadow" aria-hidden="true"></div>
+            <div class="book">
+              <div class="book-pages" aria-hidden="true"></div>
+              <div class="book-spine" aria-hidden="true"><span>YAKIRA SPRINGS</span></div>
+              <div class="book-cover">
+                <svg class="cover-art" viewBox="0 0 420 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract blue and white watercolor cover art showing two people meeting in a wash of light">
+                  <defs>
+                    <linearGradient id="coverBase" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#F9FBFF"/>
+                      <stop offset=".48" stop-color="#DCEAFF"/>
+                      <stop offset="1" stop-color="#8DB8F8"/>
+                    </linearGradient>
+                    <radialGradient id="coverLight" cx=".5" cy=".34" r=".58">
+                      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+                      <stop offset=".42" stop-color="#FFFFFF" stop-opacity=".74"/>
+                      <stop offset="1" stop-color="#CFE0FF" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="coverGround" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#A5C8FA" stop-opacity="0"/>
+                      <stop offset="1" stop-color="#3F78C9" stop-opacity=".64"/>
+                    </linearGradient>
+                    <filter id="softBlur"><feGaussianBlur stdDeviation="21"/></filter>
+                    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer></filter>
+                  </defs>
+                  <rect width="420" height="620" fill="url(#coverBase)"/>
+                  <ellipse cx="202" cy="205" rx="188" ry="180" fill="#FFFFFF" opacity=".85" filter="url(#softBlur)"/>
+                  <ellipse cx="85" cy="335" rx="112" ry="160" fill="#8BB6F3" opacity=".28" filter="url(#softBlur)"/>
+                  <ellipse cx="341" cy="393" rx="110" ry="168" fill="#5E96E6" opacity=".25" filter="url(#softBlur)"/>
+                  <rect width="420" height="620" fill="url(#coverLight)"/>
+                  <path d="M0 470C72 429 114 449 179 432s107-55 158-22 62 62 83 55v155H0Z" fill="url(#coverGround)" opacity=".86"/>
+                  <path d="M30 482c51-28 80-23 127-12 59 14 96-8 148-34 50-25 80-12 115 7" fill="none" stroke="#FFFFFF" stroke-opacity=".48" stroke-width="2"/>
+                  <g fill="#0B1F4D" opacity=".82">
+                    <path d="M180 388c-13-17-9-42 2-55 8-10 22-10 30 0 11 13 10 38-1 55l8 65h-48Z"/>
+                    <path d="M184 451c-16 5-28 15-35 30l-10 42h94l-12-46c-6-15-18-24-37-26Z"/>
+                    <path d="M238 402c-11-13-10-33 0-45 8-10 21-10 29-1 10 12 9 32-2 46l5 48h-42Z"/>
+                    <path d="M247 448c-15 4-24 13-29 26l-9 45h87l-11-43c-6-16-19-25-38-28Z"/>
+                  </g>
+                  <path d="M209 446c11 7 20 9 32 6" fill="none" stroke="#E6EFFF" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+                  <rect width="420" height="620" filter="url(#grain)" opacity=".3"/>
+                </svg>
+                <div class="cover-copy">
+                  <span class="cover-kicker">A Yakira Springs romance</span>
+                  <span class="cover-title">The way<br>back to<br>us.</span>
+                  <span class="cover-subtitle">A story of the people<br>we never quite leave.</span>
+                  <span class="cover-stamp" aria-hidden="true">Y</span>
+                  <span class="cover-author">Yakira Springs</span>
+                </div>
+              </div>
+            </div>
+            <span class="book-label">Featured story · 2026</span>
+          </div>
+
+          <div class="info-chip chip-one" data-depth="1.15">
+            <span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h8l4 4v9H4z"/><path d="M12 3.5v4h4M7 11h6M7 14h4"/></svg></span>
+            Chapter One · Free
+          </div>
+          <div class="info-chip chip-two" data-depth="1.3">
+            <span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2.5 2.1 4.25 4.7.68-3.4 3.31.8 4.68L10 13.2l-4.2 2.22.8-4.68-3.4-3.31 4.7-.68L10 2.5Z"/></svg></span>
+            A reader favourite
+          </div>
+          <div class="info-chip chip-three" data-depth="1.1">
+            <span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8v4M7 5.5v9M10.5 3v14M14 5.5v9M17.5 8v4"/></svg></span>
+            Made to be listened to
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true"><span class="scroll-line"></span><span>Scroll to discover</span></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Navigation elevation and accessible mobile menu.
+    const header = document.getElementById("site-header");
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 20);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      mobileMenu.classList.toggle("is-open", !isOpen);
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+
+    // Subtle pointer parallax on fine-pointer devices only; never overrides touch interaction.
+    const art = document.querySelector(".hero-art");
+    const parallaxLayers = art.querySelectorAll("[data-depth]");
+    const canParallax = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (canParallax && !reducedMotion) {
+      let frame = null;
+      art.addEventListener("pointermove", (event) => {
+        const bounds = art.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          parallaxLayers.forEach((layer) => {
+            const depth = Number(layer.dataset.depth || 1);
+            const moveX = x * 13 * depth;
+            const moveY = y * 10 * depth;
+            if (layer.classList.contains("book-stage")) {
+              layer.style.marginLeft = "0";
+              layer.style.translate = moveX + "px " + moveY + "px";
+            } else {
+              layer.style.translate = moveX + "px " + moveY + "px";
+            }
+          });
+        });
+      });
+      art.addEventListener("pointerleave", () => {
+        parallaxLayers.forEach((layer) => {
+          layer.style.translate = "";
+          layer.style.marginLeft = "";
+        });
+      });
+    }
+  </script>
+</body>
+</html>
