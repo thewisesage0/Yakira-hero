@@ -9,9 +9,7 @@
   <meta property="og:description" content="Contemporary romance for the beautifully unfinished parts of being human.">
   <meta property="og:type" content="website">
   <title>Yakira Springs — Love stories that feel like home</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <!-- System font stacks keep first paint independent of external font services. -->
   <style>
     /* Yakira Springs — single-file hero. All design tokens live here. */
     :root {
@@ -929,13 +927,7 @@
           <div class="glass-panel panel-three" data-depth="0.3" aria-hidden="true"></div>
 
           <div class="reading-card" data-depth="0.35">
-            <img
-              src="https://images.unsplash.com/photo-1765600326878-6ba99ccc590b?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=NHwxMjA3fDA%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=1200"
-              alt="A woman reading beside a bright window in a quiet, sunlit room"
-              loading="eager"
-              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
-            >
-            <div class="reading-fallback" hidden>Reading moment<br>Replace with Yakira-approved photography</div>
+            <div class="reading-fallback">Reading moment<br>Replace with Yakira-approved photography</div>
             <div class="reading-caption">A quiet moment. A whole new world.</div>
           </div>
 
@@ -961,13 +953,11 @@
                       <stop offset="0" stop-color="#A5C8FA" stop-opacity="0"/>
                       <stop offset="1" stop-color="#3F78C9" stop-opacity=".64"/>
                     </linearGradient>
-                    <filter id="softBlur"><feGaussianBlur stdDeviation="21"/></filter>
-                    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer></filter>
                   </defs>
                   <rect width="420" height="620" fill="url(#coverBase)"/>
-                  <ellipse cx="202" cy="205" rx="188" ry="180" fill="#FFFFFF" opacity=".85" filter="url(#softBlur)"/>
-                  <ellipse cx="85" cy="335" rx="112" ry="160" fill="#8BB6F3" opacity=".28" filter="url(#softBlur)"/>
-                  <ellipse cx="341" cy="393" rx="110" ry="168" fill="#5E96E6" opacity=".25" filter="url(#softBlur)"/>
+                  <ellipse cx="202" cy="205" rx="188" ry="180" fill="#FFFFFF" opacity=".85"/>
+                  <ellipse cx="85" cy="335" rx="112" ry="160" fill="#8BB6F3" opacity=".28"/>
+                  <ellipse cx="341" cy="393" rx="110" ry="168" fill="#5E96E6" opacity=".25"/>
                   <rect width="420" height="620" fill="url(#coverLight)"/>
                   <path d="M0 470C72 429 114 449 179 432s107-55 158-22 62 62 83 55v155H0Z" fill="url(#coverGround)" opacity=".86"/>
                   <path d="M30 482c51-28 80-23 127-12 59 14 96-8 148-34 50-25 80-12 115 7" fill="none" stroke="#FFFFFF" stroke-opacity=".48" stroke-width="2"/>
@@ -978,7 +968,6 @@
                     <path d="M247 448c-15 4-24 13-29 26l-9 45h87l-11-43c-6-16-19-25-38-28Z"/>
                   </g>
                   <path d="M209 446c11 7 20 9 32 6" fill="none" stroke="#E6EFFF" stroke-width="5" stroke-linecap="round" opacity=".7"/>
-                  <rect width="420" height="620" filter="url(#grain)" opacity=".3"/>
                 </svg>
                 <div class="cover-copy">
                   <span class="cover-kicker">A Yakira Springs romance</span>
