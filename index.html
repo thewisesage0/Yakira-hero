@@ -338,13 +338,13 @@
       border: 2px solid var(--white);
       border-radius: 50%;
       background: linear-gradient(145deg, #E6EFFF, #9EC1FF);
-      color: #17468D;
+      color: #0B1F4D;
       font-size: 9px;
       font-weight: 700;
       box-shadow: 0 2px 8px rgba(11, 31, 77, .1);
     }
-    .avatar:nth-child(2) { background: linear-gradient(145deg, #CFE0FF, #8DB4F8); }
-    .avatar:nth-child(3) { background: linear-gradient(145deg, #F5F8FF, #BBD2FF); }
+    .avatar:nth-child(2) { background: linear-gradient(145deg, #CFE0FF, #9EC1FF); }
+    .avatar:nth-child(3) { background: linear-gradient(145deg, #F5F8FF, #CFE0FF); }
 
     /* The cover is drawn in HTML/SVG so the hero still works without image services. */
     .hero-art {
@@ -413,7 +413,7 @@
       place-items: center;
       padding: 20px;
       background: linear-gradient(145deg, #E6EFFF, #9EC1FF);
-      color: #17468D;
+      color: #0B1F4D;
       text-align: center;
       font-size: 10px;
       font-weight: 700;
@@ -430,7 +430,7 @@
       border: 1px solid rgba(255,255,255,.75);
       border-radius: 13px;
       background: rgba(255,255,255,.72);
-      color: #17396F;
+      color: #0B1F4D;
       font-size: 9px;
       font-weight: 700;
       letter-spacing: .02em;
@@ -475,10 +475,10 @@
       right: -14px;
       bottom: 7px;
       width: 18px;
-      border: 1px solid #C6D8F7;
+      border: 1px solid #CFE0FF;
       border-left: 0;
       border-radius: 0 5px 6px 0;
-      background: repeating-linear-gradient(90deg, #FFFFFF 0 2px, #E6EEFC 2px 3px, #FFFFFF 3px 5px);
+      background: repeating-linear-gradient(90deg, #FFFFFF 0 2px, #E6EFFF 2px 3px, #FFFFFF 3px 5px);
       transform: translateZ(-1px);
       box-shadow: inset -5px 0 7px rgba(13, 49, 111, .1);
     }
@@ -490,7 +490,7 @@
       left: 0;
       width: 24px;
       border-radius: 4px 0 0 4px;
-      background: linear-gradient(90deg, #0B1F4D, #17468D 72%, #0A5CFF);
+      background: linear-gradient(90deg, #0B1F4D, #0B1F4D 72%, #0A5CFF);
       box-shadow: inset -1px 0 rgba(255,255,255,.34), inset 5px 0 12px rgba(0,0,0,.12);
       transform: translateZ(2px);
     }
@@ -532,7 +532,7 @@
       text-align: center;
     }
     .cover-kicker {
-      color: #2457A3;
+      color: #0A5CFF;
       font-size: clamp(6px, .6vw, 8px);
       font-weight: 700;
       letter-spacing: .25em;
@@ -550,7 +550,7 @@
     .cover-subtitle {
       max-width: 130px;
       margin-top: 13px;
-      color: #244B85;
+      color: #0B1F4D;
       font-size: clamp(6px, .62vw, 8px);
       font-weight: 600;
       letter-spacing: .04em;
@@ -607,7 +607,7 @@
       border-radius: var(--pill);
       background: rgba(255,255,255,.72);
       box-shadow: 0 10px 28px rgba(24, 70, 151, .1), inset 0 1px rgba(255,255,255,.95);
-      color: #24436F;
+      color: #0B1F4D;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: -.01em;
@@ -730,6 +730,377 @@
       100% { left: 0; opacity: .45; }
     }
 
+
+    /* Signature and editorial micro-interactions */
+    main { position: relative; z-index: 2; }
+    .page-shell::after {
+      content: "";
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      opacity: .92;
+      background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 46%), rgba(158, 193, 255, .22), transparent 72%);
+      transition: opacity .2s ease;
+    }
+    .word-cycle {
+      display: inline-grid;
+      vertical-align: baseline;
+      white-space: nowrap;
+    }
+    .word-option {
+      grid-area: 1 / 1;
+      opacity: 0;
+      filter: blur(5px);
+      transform: translateY(9px);
+      transition: opacity .55s var(--ease), filter .55s var(--ease), transform .55s var(--ease);
+      white-space: nowrap;
+    }
+    .word-option.is-current {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .author-signature {
+      display: flex;
+      width: 190px;
+      height: 43px;
+      align-items: center;
+      margin-top: 13px;
+      margin-left: 8px;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .author-signature svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .signature-path {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: signature-draw 2.4s .35s var(--ease) forwards;
+    }
+    .signature-flourish { stroke-width: 1.35; opacity: .65; animation-delay: .8s; }
+    @keyframes signature-draw { to { stroke-dashoffset: 0; } }
+    .author-signature:hover .signature-path,
+    .author-signature:focus-visible .signature-path { animation: signature-draw 2.4s var(--ease) forwards; }
+
+    /* A second physical page sits behind the cover and is revealed by the hinge. */
+    .book { perspective: 1200px; }
+    .book-first-page {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 0 19px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 13% 9%;
+      border: 1px solid rgba(10, 92, 255, .13);
+      border-radius: 0 8px 8px 0;
+      background:
+        linear-gradient(90deg, rgba(207, 224, 255, .65), rgba(255,255,255,.96) 12%, #FFFFFF 100%),
+        repeating-linear-gradient(0deg, transparent 0 22px, rgba(10,92,255,.045) 22px 23px);
+      color: var(--navy);
+      box-shadow: inset 0 0 22px rgba(10, 92, 255, .045);
+      text-align: center;
+    }
+    .first-page-kicker {
+      margin-bottom: 22%;
+      color: var(--blue);
+      font-size: clamp(6px, .58vw, 8px);
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .first-page-line {
+      max-width: 205px;
+      margin: 0;
+      color: var(--navy);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(20px, 2vw, 28px);
+      font-style: italic;
+      line-height: 1.12;
+    }
+    .chapter-link {
+      position: relative;
+      z-index: 9;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 18px;
+      padding: 8px 11px;
+      border: 1px solid rgba(10, 92, 255, .2);
+      border-radius: 999px;
+      background: rgba(255,255,255,.84);
+      color: var(--blue);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      box-shadow: 0 4px 12px rgba(10, 92, 255, .08);
+    }
+    .book-cover {
+      z-index: 4;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform .95s cubic-bezier(.2, 1.15, .3, 1);
+      will-change: transform;
+    }
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 14px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.25) 48%, rgba(255,255,255,.78));
+      opacity: .9;
+    }
+    .book-cover::after {
+      content: "";
+      position: absolute;
+      z-index: 6;
+      inset: 0;
+      border-right: 1px solid rgba(255,255,255,.65);
+      box-shadow: inset -5px 0 9px rgba(10, 92, 255, .08);
+      pointer-events: none;
+    }
+    .book-cover .cover-art,
+    .book-cover .cover-copy { backface-visibility: hidden; }
+    .cover-back {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 12%;
+      transform: rotateY(180deg) translateZ(1px);
+      backface-visibility: hidden;
+      background: linear-gradient(145deg, #FFFFFF, #E6EFFF);
+      color: var(--blue);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 22px;
+      font-style: italic;
+      text-align: center;
+    }
+    .book-stage.is-open .book-cover { transform: rotateY(-154deg) translateZ(12px); }
+    .book-open-control {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 19px;
+      padding: 0;
+      border: 0;
+      border-radius: 0 8px 8px 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .book-open-control:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+    .book-stage::after {
+      content: "";
+      position: absolute;
+      z-index: 7;
+      inset: 1% -4% 1% 15%;
+      border: 1px solid rgba(10, 92, 255, .28);
+      border-radius: 10px 15px 15px 10px;
+      box-shadow: 0 0 0 5px rgba(158, 193, 255, .12), 0 0 28px rgba(10, 92, 255, .17);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .book-stage:hover::after,
+    .book-stage:focus-within::after { opacity: 1; }
+
+    /* Handwritten reader marginalia: ink on small panes of frosted glass. */
+    .reader-note {
+      position: absolute;
+      z-index: 7;
+      width: 145px;
+      opacity: 0;
+      pointer-events: none;
+      animation: note-reveal .75s var(--ease) both;
+    }
+    .note-one { top: 8%; right: 4%; animation-delay: 0s; }
+    .note-two { top: 49%; left: -3%; animation-delay: 1.2s; }
+    .note-three { bottom: 10%; right: 4%; animation-delay: 2.4s; }
+    .note-paper {
+      display: block;
+      padding: 11px 14px 13px;
+      border: 1px solid rgba(10, 92, 255, .13);
+      border-radius: 14px 14px 14px 4px;
+      background: rgba(255,255,255,.63);
+      box-shadow: 0 8px 24px rgba(24, 70, 151, .075), inset 0 1px rgba(255,255,255,.95);
+      color: var(--blue);
+      font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.1;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      animation: note-drift 8s ease-in-out infinite;
+    }
+    .note-one .note-paper { transform: rotate(2deg); }
+    .note-two .note-paper { transform: rotate(-3deg); animation-delay: -2.5s; }
+    .note-three .note-paper { transform: rotate(1deg); animation-delay: -4.5s; }
+    @keyframes note-reveal {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes note-drift {
+      0%, 100% { translate: 0 0; rotate: -1deg; }
+      50% { translate: 0 -7px; rotate: 2deg; }
+    }
+
+    /* The two-line exchange is decorative and loops gently without moving the layout. */
+    .story-bubbles { position: absolute; z-index: 9; inset: 0; pointer-events: none; }
+    .story-bubble {
+      position: absolute;
+      max-width: 172px;
+      padding: 11px 15px;
+      border: 1px solid rgba(10, 92, 255, .13);
+      border-radius: 18px 18px 18px 5px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 10px 28px rgba(24, 70, 151, .11), inset 0 1px rgba(255,255,255,.9);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      opacity: 0;
+    }
+    .story-bubble--ask {
+      top: 54%;
+      left: -4%;
+      animation: bubble-ask 10s ease-in-out infinite;
+    }
+    .story-bubble--reply {
+      top: 65%;
+      right: -2%;
+      border-radius: 18px 18px 5px 18px;
+      animation: bubble-reply 10s ease-in-out infinite;
+    }
+    .story-typing {
+      position: absolute;
+      top: 61%;
+      right: 21%;
+      display: flex;
+      gap: 4px;
+      padding: 10px 13px;
+      border: 1px solid rgba(10, 92, 255, .12);
+      border-radius: 16px;
+      background: rgba(255,255,255,.76);
+      opacity: 0;
+      animation: bubble-typing 10s ease-in-out infinite;
+    }
+    .story-typing i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: typing-dot .8s ease-in-out infinite alternate;
+    }
+    .story-typing i:nth-child(2) { animation-delay: .15s; }
+    .story-typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes bubble-ask {
+      0%, 3%, 100% { opacity: 0; transform: translateY(8px); }
+      6%, 27% { opacity: 1; transform: translateY(0); }
+      34% { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes bubble-typing {
+      0%, 15%, 29%, 100% { opacity: 0; transform: translateY(6px); }
+      18%, 25% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bubble-reply {
+      0%, 23%, 100% { opacity: 0; transform: translateY(7px); }
+      27%, 46% { opacity: 1; transform: translateY(0); }
+      53% { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes typing-dot { to { opacity: .3; transform: translateY(-2px); } }
+
+    /* A tiny paper plane follows its dotted flight path at the foot of the viewport. */
+    .scroll-cue { gap: 11px; letter-spacing: .17em; }
+    .plane-track {
+      position: relative;
+      display: block;
+      width: 16px;
+      height: 30px;
+      border-left: 1px dotted rgba(10, 92, 255, .46);
+    }
+    .paper-plane {
+      position: absolute;
+      top: -3px;
+      left: -8px;
+      width: 16px;
+      height: 16px;
+      color: var(--blue);
+      fill: rgba(207, 224, 255, .4);
+      animation: plane-flight 2.6s ease-in-out infinite;
+    }
+    @keyframes plane-flight {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(15px) rotate(9deg); }
+    }
+
+    .cursor-ring {
+      position: fixed;
+      z-index: 40;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(10, 92, 255, .52);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(158, 193, 255, .14), 0 0 22px rgba(10, 92, 255, .14);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(.78);
+      transition: opacity .18s ease, transform .24s var(--ease);
+    }
+    .cursor-ring.is-visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .button { position: relative; }
+      .button:hover::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border: 1px solid rgba(10, 92, 255, .34);
+        border-radius: 999px;
+        box-shadow: 0 0 0 4px rgba(158, 193, 255, .12), 0 0 22px rgba(10, 92, 255, .12);
+        pointer-events: none;
+      }
+    }
+    @media (max-width: 767px) {
+      .reader-note { width: 119px; }
+      .note-paper { padding: 9px 11px; font-size: 12px; }
+      .note-one { top: 12%; right: 0; }
+      .note-two { top: 54%; left: -2%; }
+      .note-three { display: none; }
+      .story-bubble--ask { top: 67%; left: 1%; max-width: 150px; }
+      .story-bubble--reply, .story-typing { display: none; }
+      .story-bubble { font-size: 9px; padding: 9px 12px; }
+      .author-signature { width: 165px; height: 38px; margin-top: 9px; }
+      .plane-track { height: 25px; }
+      .paper-plane { width: 14px; height: 14px; }
+    }
+    @media (max-width: 390px) {
+      .note-one { right: -4px; }
+      .note-two { left: -6px; }
+      .story-bubble--ask { left: -2px; }
+    }
+
     @media (min-width: 1500px) {
       .hero { padding-right: 60px; padding-left: 60px; }
     }
@@ -808,45 +1179,6 @@
       .rating-copy { font-size: 10px; }
     }
 
-    /* Dark theme follows the user's operating-system preference. */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        --white: #050B1A;
-        --paper: #081329;
-        --navy: #F1F6FF;
-        --body: #B7C7E3;
-        --muted: #8299BF;
-        --line: rgba(130, 171, 239, .18);
-        --line-strong: rgba(130, 171, 239, .3);
-        --glass: rgba(8, 20, 43, .76);
-        --glass-strong: rgba(8, 20, 43, .94);
-        --shadow: 0 28px 80px rgba(0, 0, 0, .35);
-        --shadow-soft: 0 12px 34px rgba(0, 0, 0, .24);
-      }
-      body {
-        background:
-          radial-gradient(ellipse at 76% 48%, rgba(10, 92, 255, .16), transparent 37%),
-          linear-gradient(115deg, #050B1A 0%, #050B1A 48%, #081329 100%);
-      }
-      .nav-shell { background: rgba(5, 11, 26, .72); box-shadow: 0 8px 28px rgba(0,0,0,.16); }
-      .site-header.is-scrolled .nav-shell { background: rgba(5, 11, 26, .94); }
-      .wordmark { color: var(--navy); }
-      .desktop-nav a { color: var(--body); }
-      .button-secondary { background: rgba(8, 20, 43, .7); color: #8EB7FF; }
-      .button-secondary:hover { background: rgba(10, 29, 61, .95); }
-      .avatar { border-color: #050B1A; }
-      .glass-panel { border-color: rgba(125, 169, 239, .18); background: linear-gradient(145deg, rgba(18, 38, 72, .56), rgba(12, 29, 59, .22)); }
-      .reading-card { border-color: rgba(160, 193, 255, .35); }
-      .info-chip { border-color: rgba(136, 176, 239, .2); background: rgba(9, 24, 50, .78); color: #D6E4FF; }
-      .chip-icon { background: rgba(10, 92, 255, .19); }
-      .reading-caption { border-color: rgba(160, 193, 255, .2); background: rgba(5, 11, 26, .72); color: #D6E4FF; }
-      .book-label { color: #9AB0D3; }
-      .mobile-menu { background: rgba(5, 11, 26, .96); }
-      .mobile-menu a { color: var(--body); }
-      .scroll-cue { color: #9AB0D3; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -855,6 +1187,20 @@
         transition-duration: .01ms !important;
       }
       .hero-copy, .hero-art { animation-name: fade-only; }
+
+      .book-stage, .book-shadow, .note-paper, .paper-plane, .story-typing i { animation: none !important; }
+      .book-cover, .word-option, .story-bubble { transition: none !important; }
+      .reader-note { opacity: 1 !important; animation: none !important; transform: none !important; }
+      .note-paper { translate: none !important; rotate: none !important; }
+      .signature-path { stroke-dashoffset: 0 !important; animation: none !important; }
+      .word-option { display: none; }
+      .word-option:first-child { display: inline-block; opacity: 1; filter: none; transform: none; }
+      .story-bubble { opacity: 1; animation: none !important; }
+      .story-typing { display: none !important; }
+      .page-shell::after { display: none; }
+      .cursor-ring { display: none; }
+      .scroll-cue { opacity: 1; }
+      .paper-plane { transform: translateY(12px); }
     }
     @keyframes fade-only { from { opacity: 0; } to { opacity: 1; } }
   </style>
@@ -894,7 +1240,12 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">New release <span aria-hidden="true">·</span> 2026</p>
-          <h1 id="hero-title">Love stories<br>that feel like<br><span class="serif">home.</span></h1>
+          <h1 id="hero-title">Love stories<br>that feel like<br><span class="serif word-cycle" aria-label="home">
+              <span class="word-option is-current" aria-hidden="true">home.</span>
+              <span class="word-option" aria-hidden="true">forever.</span>
+              <span class="word-option" aria-hidden="true">second chances.</span>
+              <span class="word-option" aria-hidden="true">you.</span>
+            </span></h1>
           <p class="hero-description">Bestselling contemporary romance by Yakira Springs. Slow burns, second chances, and hearts worth coming back to.</p>
 
           <div class="hero-actions">
@@ -903,6 +1254,13 @@
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h12M10 4.5l5.5 5.5-5.5 5.5"/></svg>
             </a>
             <a class="button button-secondary" href="#books">Explore All Books</a>
+          </div>
+
+          <div class="author-signature" id="yakira-signature" tabindex="0" role="img" aria-label="Yakira Springs handwritten signature">
+            <svg viewBox="0 0 360 112" role="img" aria-hidden="true">
+              <path class="signature-path" pathLength="1000" d="M18 76 C30 63 44 31 53 20 C61 10 66 24 59 43 C52 62 42 82 53 83 C65 84 80 52 91 36 C94 50 96 66 105 65 C117 64 126 43 135 42 C145 41 138 67 147 70 C158 74 169 48 180 43 C191 38 193 54 185 69 C179 81 185 83 196 72 C208 60 222 43 233 45 C244 47 234 66 245 69 C257 72 269 49 280 50 C292 51 282 71 294 74 C307 77 324 62 341 51" />
+              <path class="signature-path signature-flourish" pathLength="1000" d="M24 91 C87 103 124 94 170 88 C219 82 268 88 337 78" />
+            </svg>
           </div>
 
           <div class="reader-proof" aria-label="Reader rating: 4.8 out of 5 from more than 12,000 readers">
@@ -937,13 +1295,18 @@
             <div class="book">
               <div class="book-pages" aria-hidden="true"></div>
               <div class="book-spine" aria-hidden="true"><span>YAKIRA SPRINGS</span></div>
+              <div class="book-first-page" id="book-first-page">
+                <span class="first-page-kicker">The first page</span>
+                <p class="first-page-line" id="chapter-one">Somewhere between goodbye and hello, the heart remembers the way.</p>
+                <a class="chapter-link" href="#chapter-one">Read Chapter One <span aria-hidden="true">↗</span></a>
+              </div>
               <div class="book-cover">
                 <svg class="cover-art" viewBox="0 0 420 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract blue and white watercolor cover art showing two people meeting in a wash of light">
                   <defs>
                     <linearGradient id="coverBase" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#F9FBFF"/>
-                      <stop offset=".48" stop-color="#DCEAFF"/>
-                      <stop offset="1" stop-color="#8DB8F8"/>
+                      <stop offset="0" stop-color="#FFFFFF"/>
+                      <stop offset=".48" stop-color="#E6EFFF"/>
+                      <stop offset="1" stop-color="#9EC1FF"/>
                     </linearGradient>
                     <radialGradient id="coverLight" cx=".5" cy=".34" r=".58">
                       <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
@@ -951,14 +1314,14 @@
                       <stop offset="1" stop-color="#CFE0FF" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="coverGround" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#A5C8FA" stop-opacity="0"/>
-                      <stop offset="1" stop-color="#3F78C9" stop-opacity=".64"/>
+                      <stop offset="0" stop-color="#9EC1FF" stop-opacity="0"/>
+                      <stop offset="1" stop-color="#0A5CFF" stop-opacity=".64"/>
                     </linearGradient>
                   </defs>
                   <rect width="420" height="620" fill="url(#coverBase)"/>
                   <ellipse cx="202" cy="205" rx="188" ry="180" fill="#FFFFFF" opacity=".85"/>
-                  <ellipse cx="85" cy="335" rx="112" ry="160" fill="#8BB6F3" opacity=".28"/>
-                  <ellipse cx="341" cy="393" rx="110" ry="168" fill="#5E96E6" opacity=".25"/>
+                  <ellipse cx="85" cy="335" rx="112" ry="160" fill="#9EC1FF" opacity=".28"/>
+                  <ellipse cx="341" cy="393" rx="110" ry="168" fill="#0A5CFF" opacity=".25"/>
                   <rect width="420" height="620" fill="url(#coverLight)"/>
                   <path d="M0 470C72 429 114 449 179 432s107-55 158-22 62 62 83 55v155H0Z" fill="url(#coverGround)" opacity=".86"/>
                   <path d="M30 482c51-28 80-23 127-12 59 14 96-8 148-34 50-25 80-12 115 7" fill="none" stroke="#FFFFFF" stroke-opacity=".48" stroke-width="2"/>
@@ -977,7 +1340,9 @@
                   <span class="cover-stamp" aria-hidden="true">Y</span>
                   <span class="cover-author">Yakira Springs</span>
                 </div>
+                <div class="cover-back" aria-hidden="true">A story worth<br>returning to.</div>
               </div>
+              <button class="book-open-control" type="button" aria-label="Open the book to reveal its first page" aria-expanded="false" aria-controls="book-first-page"></button>
             </div>
             <span class="book-label">Featured story · 2026</span>
           </div>
@@ -994,9 +1359,24 @@
             <span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8v4M7 5.5v9M10.5 3v14M14 5.5v9M17.5 8v4"/></svg></span>
             Made to be listened to
           </div>
+          <div class="reader-note note-one" role="note"><span class="note-paper">Stayed up until 3am.</span></div>
+          <div class="reader-note note-two" role="note"><span class="note-paper">I felt this one.</span></div>
+          <div class="reader-note note-three" role="note"><span class="note-paper">One more chapter.</span></div>
+
+          <div class="story-bubbles" aria-hidden="true">
+            <div class="story-bubble story-bubble--ask">Are you still awake?</div>
+            <div class="story-typing"><i></i><i></i><i></i></div>
+            <div class="story-bubble story-bubble--reply">Always.</div>
+          </div>
         </div>
 
-        <div class="scroll-cue" aria-hidden="true"><span class="scroll-line"></span><span>Scroll to discover</span></div>
+        <div class="scroll-cue" aria-hidden="true">
+          <span class="plane-track">
+            <svg class="paper-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7.2 18-3.7-7.1L3 10.2 21 3Z"/><path d="M10.1 13.9 21 3"/></svg>
+          </span>
+          <span>Turn the page</span>
+        </div>
+        <div class="cursor-ring" aria-hidden="true"></div>
       </section>
     </main>
   </div>
@@ -1060,6 +1440,66 @@
         });
       });
     }
+
+
+    // The featured book opens on hover, and on tap / keyboard activation.
+    const bookStage = document.querySelector(".book-stage");
+    const bookOpenControl = document.querySelector(".book-open-control");
+    const setBookOpen = (open) => {
+      bookStage.classList.toggle("is-open", open);
+      bookOpenControl.setAttribute("aria-expanded", String(open));
+      bookOpenControl.setAttribute("aria-label", open ? "Close the book cover" : "Open the book to reveal its first page");
+    };
+    if (canParallax && !reducedMotion) {
+      bookStage.addEventListener("pointerenter", () => setBookOpen(true));
+      bookStage.addEventListener("pointerleave", () => setBookOpen(false));
+    }
+    bookOpenControl.addEventListener("click", (event) => {
+      if (canParallax && event.detail > 0) return;
+      setBookOpen(bookOpenControl.getAttribute("aria-expanded") !== "true");
+    });
+
+    // Reserve the maximum headline phrase in CSS; only opacity/blur/position change.
+    const wordOptions = Array.from(document.querySelectorAll(".word-option"));
+    if (!reducedMotion && wordOptions.length > 1) {
+      let wordIndex = 0;
+      window.setInterval(() => {
+        wordOptions[wordIndex].classList.remove("is-current");
+        wordIndex = (wordIndex + 1) % wordOptions.length;
+        wordOptions[wordIndex].classList.add("is-current");
+      }, 4000);
+    }
+
+    // Replay Yakira's ink stroke when the signature is hovered or keyboard-focused.
+    const signature = document.getElementById("yakira-signature");
+    const replaySignature = () => {
+      if (reducedMotion) return;
+      signature.classList.remove("is-replay");
+      signature.querySelectorAll(".signature-path").forEach((path) => {
+        path.style.animation = "none";
+        void path.getBoundingClientRect();
+        path.style.animation = "";
+      });
+    };
+    signature.addEventListener("mouseenter", replaySignature);
+    signature.addEventListener("focus", replaySignature);
+
+    // Pale cursor light and a restrained halo on interactive elements, desktop only.
+    const cursorRing = document.querySelector(".cursor-ring");
+    if (canParallax && !reducedMotion) {
+      window.addEventListener("pointermove", (event) => {
+        document.documentElement.style.setProperty("--spot-x", event.clientX + "px");
+        document.documentElement.style.setProperty("--spot-y", event.clientY + "px");
+        cursorRing.style.left = event.clientX + "px";
+        cursorRing.style.top = event.clientY + "px";
+        const target = event.target instanceof Element ? event.target.closest(".button, .book-stage") : null;
+        cursorRing.classList.toggle("is-visible", Boolean(target));
+      }, { passive: true });
+      window.addEventListener("pointerout", (event) => {
+        if (!event.relatedTarget) cursorRing.classList.remove("is-visible");
+      });
+    }
+
   </script>
 </body>
 </html>
